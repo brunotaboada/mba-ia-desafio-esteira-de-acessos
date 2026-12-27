@@ -40,6 +40,6 @@ def criar_leitor(modelo: str | BaseLlm) -> LlmAgent:
         include_contents="none",
         generate_content_config=types.GenerateContentConfig(temperature=0),
         after_model_callback=_recusar_resposta_vazia,
-        # Cobre cota por minuto, modelo sobrecarregado, resposta vazia e JSON fora do esquema.
-        retry_config=RetryConfig(max_attempts=5, initial_delay=2, backoff_factor=2, max_delay=30, jitter=0.2),
+        # Insiste por cerca de um minuto e meio. Cobre cota por minuto, modelo sobrecarregado, resposta vazia e JSON fora do esquema.
+        retry_config=RetryConfig(max_attempts=7, initial_delay=2, backoff_factor=2, max_delay=30, jitter=0.2),
     )
